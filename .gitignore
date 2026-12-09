@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+*.pfx
+*.p12
+*.cer
+*.crt
+*.key
+release/
+dist/
+.DS_Store
+Thumbs.db

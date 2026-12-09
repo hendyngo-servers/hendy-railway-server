@@ -1,21 +1,20 @@
 # Security Policy
 
-## Supported Versions
+## Supported release
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Only the secure rebuild branch and later reviewed releases are intended for production use. The legacy Railway-era WebSocket implementation is not supported as a public control plane.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Reporting a vulnerability
 
-## Reporting a Vulnerability
+Do not publish credentials, live proxy endpoints, session cookies, access tokens or personal data in a public issue. Contact the repository owner privately through GitHub's private vulnerability reporting feature when enabled.
 
-Use this section to tell people how to report a vulnerability.
+## Security invariants
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+- Desktop account passwords, HomeProxy tokens, relay tokens and proxy credentials remain in the local OS-backed encrypted store.
+- Desktop-to-relay messages must never contain usernames/passwords, CAPTCHA values, cookies, bearer credentials or proxy authentication secrets.
+- The relay requires a high-entropy Bearer token for HTTP APIs and WebSocket upgrades.
+- The relay exposes only device and Bot metadata and a strict command allowlist.
+- Destructive/bulk Bot actions remain disabled until a separately reviewed Bot Agent adapter with scoped authorization exists.
+- Never commit `.env`, PFX/P12 certificates, certificate passwords, API tokens or production account notes.
+
+Report suspected credential exposure by rotating the affected secret first, then documenting the affected component without including the secret itself.
