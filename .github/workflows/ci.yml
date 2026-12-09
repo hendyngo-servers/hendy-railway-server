@@ -1,0 +1,27 @@
+name: HENDY MASTER Relay CI
+
+on:
+  push:
+    branches:
+      - main
+      - feat/hendy-master-secure-render-rebuild
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  relay-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install relay dependency
+        run: npm install --no-save --no-package-lock --ignore-scripts ws@8.21.1
+      - name: Check syntax
+        run: npm run check
+      - name: Run relay security tests
+        run: npm test
